@@ -44,6 +44,7 @@ font-weight:600;cursor:pointer;text-decoration:none;font-family:inherit}
 <div id="android" class="hint" hidden>
 لو زرار التثبيت مظهرش: اضغط على <b>⋮</b> فوق في كروم، وبعدين <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.
 </div>
+<a id="sc" class="btn second" href="shortcut.html#setup" hidden>لو قالك «مينفعش يتثبت»: اعمله اختصار</a>
 <div id="desk" class="hint" hidden>
 على الكمبيوتر: في كروم اضغط علامة <b>التثبيت</b> اللي في آخر خانة العنوان، أو <b>⋮</b> وبعدين <b>حفظ ومشاركة</b> ← <b>تثبيت الصفحة كتطبيق</b>.
 </div>
@@ -65,7 +66,7 @@ if (standalone) {
   var ua = navigator.userAgent || '';
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   if (isIOS) document.getElementById('ios').hidden = false;
-  else if (/Android/.test(ua)) document.getElementById('android').hidden = false;
+  else if (/Android/.test(ua)) { document.getElementById('android').hidden = false; document.getElementById('sc').hidden = false; }
   else document.getElementById('desk').hidden = false;
 
   if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B PHARMACIES</title>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0C6F64">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f3f7f6;color:#1f2933}
+.box{width:100%;max-width:380px;margin:24px;padding:26px 22px;background:#fff;border-radius:20px;
+box-shadow:0 6px 24px rgba(8,68,61,.10);text-align:center}
+.logo{width:190px;max-width:70%;height:auto}
+p{margin:6px 0;line-height:1.7;color:#52606d;font-size:15px}
+ol{margin:14px 0 0;padding:14px 34px 14px 14px;border-radius:12px;background:#fbf4e6;color:#5c4400;text-align:right;font-size:15px;line-height:2}
+ol b{color:#3d2e00}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;font-size:17px;
+font-weight:600;text-decoration:none;font-family:inherit;background:#e7f3f1;color:#0C6F64}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="box">
+<img class="logo" src="logo-full.png" alt="B PHARMACIES">
+<p id="opening" hidden>بيفتح البرنامج…</p>
+<div id="setup" hidden>
+<p>اعملي اختصار للبرنامج على الشاشة الرئيسية:</p>
+<ol>
+<li>اضغطي <b>⋮</b> فوق على الشمال في كروم.</li>
+<li>اختاري <b>إضافة إلى الشاشة الرئيسية</b>.</li>
+<li>لو سألك، اختاري <b>إنشاء اختصار</b>، وبعدين <b>إضافة</b>.</li>
+</ol>
+<p style="margin-top:12px">بعد كده افتحي البرنامج من أيقونة B PHARMACIES.</p>
+<a id="open" class="btn" href="#">افتح البرنامج دلوقتي</a>
+</div>
+</div>
+<script>
+var APP_URL = 'https://script.google.com/macros/s/AKfycbyRT0Y_VMNmnEmxgjOxbOvEzRjcRgLNy4jFd7LUX3fXgzEVzRBL-EenB9zWRyMvRDVZIQ/exec';
+document.getElementById('open').href = APP_URL;
+if (location.hash === '#setup') {
+  // صفحة الشرح: العنوان اللي هيتحفظ في الاختصار هو shortcut.html?go=1
+  history.replaceState(null, '', 'shortcut.html?go=1');
+  document.getElementById('setup').hidden = false;
+} else {
+  // اتفتح من الاختصار: يروح للبرنامج على طول
+  document.getElementById('opening').hidden = false;
+  location.replace(APP_URL);
+}
+</script>
+</body>
+</html>
