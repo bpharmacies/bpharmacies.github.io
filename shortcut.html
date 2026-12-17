@@ -20,6 +20,25 @@ ol b{color:#3d2e00}
 .btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;font-size:17px;
 font-weight:600;text-decoration:none;font-family:inherit;background:#e7f3f1;color:#0C6F64}
 [hidden]{display:none!important}
+#fr{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s;background:#fff}
+#fr.on{opacity:1}
+#spl{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+background:radial-gradient(120% 90% at 50% 20%,#11887A 0%,#0C6F64 45%,#08443D 100%);color:#fff;transition:opacity .35s}
+#spl.out{opacity:0;pointer-events:none}
+#spl .lo{width:96px;height:96px;border-radius:26px;background:#fff;display:flex;align-items:center;justify-content:center;
+box-shadow:0 14px 40px rgba(0,0,0,.28);animation:splIn .6s cubic-bezier(.2,.8,.2,1) both,splPulse 1.8s .6s ease-out infinite}
+#spl .lo img{width:74px;height:74px;object-fit:contain}
+#spl .wm{font-family:Georgia,serif;font-weight:700;font-size:28px;letter-spacing:4px;animation:splUp .5s .2s ease both}
+#spl .tg{font-size:12px;letter-spacing:2px;color:#B5DDD6;animation:splUp .5s .25s ease both}
+#spl .sb{width:132px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:6px}
+#spl .sb i{display:block;height:100%;width:42%;border-radius:4px;background:linear-gradient(90deg,#D29B3E,#F9EDD6);animation:splBar 1.05s ease-in-out infinite}
+#spl .ms{font-size:14px;margin-top:10px;min-height:20px}
+#spl .op{display:none;margin-top:6px;background:#fff;color:#0C6F64;padding:12px 26px;border-radius:12px;font-weight:700;text-decoration:none}
+@keyframes splIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes splUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes splPulse{0%{box-shadow:0 14px 40px rgba(0,0,0,.28),0 0 0 0 rgba(255,255,255,.45)}70%{box-shadow:0 14px 40px rgba(0,0,0,.28),0 0 0 18px rgba(255,255,255,0)}100%{box-shadow:0 14px 40px rgba(0,0,0,.28),0 0 0 0 rgba(255,255,255,0)}}
+@keyframes splBar{0%{transform:translateX(160%)}100%{transform:translateX(-260%)}}
+@media (prefers-reduced-motion:reduce){#spl *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -40,14 +59,38 @@ font-weight:600;text-decoration:none;font-family:inherit;background:#e7f3f1;colo
 <script>
 var APP_URL = 'https://script.google.com/macros/s/AKfycbyRT0Y_VMNmnEmxgjOxbOvEzRjcRgLNy4jFd7LUX3fXgzEVzRBL-EenB9zWRyMvRDVZIQ/exec';
 document.getElementById('open').href = APP_URL;
+
+// v30: البرنامج يفتح جوه الصفحة دي على الشاشة كلها، فمفيش شريط عنوان جوجل
+function openInFrame() {
+  document.documentElement.style.cssText = 'height:100%;overflow:hidden';
+  document.body.style.cssText = 'margin:0;height:100%;overflow:hidden;background:#fff;display:block;min-height:0';
+  var box = document.querySelector('.box'); if (box) box.hidden = true;
+  var s = document.createElement('div'); s.id = 'spl';
+  s.innerHTML = '<div class="lo"><img src="icon-192.png" alt=""></div><div class="wm">B PHARMACIES</div><div class="tg">صيدليات B</div><div class="sb"><i></i></div><div class="ms" id="ms"></div><a class="op" id="op" target="_top">افتح البرنامج</a>';
+  document.body.appendChild(s);
+  document.getElementById('op').href = APP_URL;
+  var f = document.createElement('iframe'); f.id = 'fr'; f.title = 'B PHARMACIES';
+  f.setAttribute('allow', 'clipboard-write'); f.src = APP_URL;
+  document.body.appendChild(f);
+  var ready = false;
+  window.addEventListener('message', function (e) {
+    if (ready || e.data !== 'bp-ready') return;
+    ready = true; f.classList.add('on'); s.classList.add('out');
+    setTimeout(function () { s.style.display = 'none'; }, 400);
+  });
+  setTimeout(function () {
+    if (ready) return;
+    document.getElementById('ms').textContent = 'لو البرنامج مفتحش، دوس هنا:';
+    document.getElementById('op').style.display = 'inline-block';
+  }, 12000);
+}
 if (location.hash === '#setup') {
   // صفحة الشرح: العنوان اللي هيتحفظ في الاختصار هو shortcut.html?go=1
   history.replaceState(null, '', 'shortcut.html?go=1');
   document.getElementById('setup').hidden = false;
 } else {
-  // اتفتح من الاختصار: يروح للبرنامج على طول
-  document.getElementById('opening').hidden = false;
-  location.replace(APP_URL);
+  // اتفتح من الاختصار: البرنامج يفتح هنا على الشاشة كلها
+  openInFrame();
 }
 </script>
 </body>
