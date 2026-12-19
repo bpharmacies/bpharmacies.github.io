@@ -89,6 +89,7 @@ function openInFrame() {
   document.body.appendChild(f);
   var ready = false;
   window.addEventListener('message', function (e) {
+    if (e.data === 'bp-reload') { location.reload(); return; } // v39: زرار «افتح البرنامج من الأول»
     if (ready || e.data !== 'bp-ready') return;
     ready = true; f.classList.add('on'); s.classList.add('out');
     setTimeout(function () { s.style.display = 'none'; }, 400);
